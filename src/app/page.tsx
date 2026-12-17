@@ -85,6 +85,53 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="mx-auto max-w-5xl px-6 py-24">
+  <h2 className="text-3xl font-bold">Sobre mim</h2>
+  <p className="mt-6 max-w-3xl text-zinc-400">
+    Trabalho com Suporte de TI na Cooperalfa e curso Ciência da
+    Computação na Unochapecó. No dia a dia, resolvo problemas de
+    tecnologia para pessoas reais — e é essa vivência que levo para o
+    desenvolvimento: construir sistemas que funcionam de verdade, para
+    quem vai usar. Atualmente estudo Java orientado a objetos e
+    construo projetos web com React e Node.js.
+  </p>
+
+  <h3 className="mt-12 text-xl font-semibold">Tecnologias</h3>
+  <ul className="mt-4 flex flex-wrap gap-2">
+    {[
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Prisma",
+      "Supabase",
+      "Java",
+      "Git e GitHub",
+    ].map((tecnologia) => (
+      <li
+        key={tecnologia}
+        className="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300"
+      >
+        {tecnologia}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<footer className="border-t border-zinc-900 py-8 text-center text-sm text-zinc-500">
+  <p>Jhuan Graseli · Chapecó/SC</p>
+  <p className="mt-2">
+    <a href="https://github.com/jhuan-dev" target="_blank" className="text-emerald-400">
+      GitHub
+    </a>{" "}
+    ·{" "}
+    <a href="https://instagram.com/jhuann_777" target="_blank" className="text-emerald-400">
+      Instagram
+    </a>
+  </p>
+</footer>
     </main>
   );
 }
