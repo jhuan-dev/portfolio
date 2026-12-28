@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Michroma } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,24 +7,36 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const michroma = Michroma({
+  variable: "--font-michroma",
+  weight: "400",
   subsets: ["latin"],
 });
 
+const titulo = "Jhuan Graseli — Desenvolvedor";
+const descricao =
+  "Portfólio de Jhuan Graseli: projetos web com React, Next.js e Node.js. Chapecó/SC.";
+
 export const metadata: Metadata = {
-  title: "Jhuan Graseli — Desenvolvedor",
-  description:
-  "Portfólio de Jhuan Graseli: projetos web com React, Next.js e Node.js. Chapecó/SC.",
+  title: titulo,
+  description: descricao,
+  openGraph: {
+    title: titulo,
+    description: descricao,
+    siteName: "Jhuan Graseli",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="pt-BR"
+      className={`${geistSans.variable} ${michroma.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

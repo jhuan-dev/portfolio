@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-fundo: #050a09;
+  --color-superficie: #0a1311;
+  --color-linha: #182723;
+  --color-linha-forte: #2d443d;
+  --color-texto: #eaf3ef;
+  --color-suave: #9bb0a8;
+  --color-verde: #5ef2b0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-michroma);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-fundo);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--color-verde);
+    color: var(--color-fundo);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-verde);
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Painel com um canto cortado; a borda é o fundo que aparece em volta. */
+@utility painel {
+  --corte: 28px;
+  position: relative;
+  background: var(--color-linha);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--corte)) 0,
+    100% var(--corte),
+    100% 100%,
+    0 100%
+  );
+  transition: background-color 300ms;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background: var(--color-superficie);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--corte)) 0,
+      100% var(--corte),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  & > * {
+    position: relative;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-verde) 55%, transparent);
+  }
+}
+
+@utility botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  font-weight: 500;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    0 100%
+  );
+  transition: background-color 200ms;
+
+  &:focus-visible {
+    outline-offset: -4px;
+    outline-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rota {
+    stroke-dasharray: 14 86;
+    animation: percorrer 5s linear infinite;
+  }
+
+  .poste {
+    animation: girar 5s linear infinite;
+  }
+
+  .entrada {
+    animation: entrar 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* Só onde há suporte: nos demais navegadores o conteúdo já aparece pronto. */
+  @supports (animation-timeline: view()) {
+    .revelar {
+      animation: entrar linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes percorrer {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: translateY(-72px);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
